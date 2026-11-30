@@ -127,6 +127,7 @@
    "label": "ブラックフライデー",
    "start": "2026-11-23",
    "end": "2026-11-30",
+   "ended": true,
    "reserve_ex_tax": 100000,
    "reserve_note": "BF 予備費10万（11月の通常運用から移した分）。使った分だけをイベント枠として計上",
    "meta_campaign_ids": [
