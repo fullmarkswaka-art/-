@@ -1,16 +1,12 @@
 {
  "_comment": "月間運用目標（FULLMARKS分、税抜）。weekly_report がペース監視に使用。年間計画はExcel「広告予算計画_2026-09改訂.xlsx」参照",
- "monthly_budget_ex_tax": 1141672,
- "normal_budget_ex_tax": 1141672,
- "normal_budget_note": "11月の通常運用（FULLMARKS のみ、税抜）。予算計画の11月 1,141,672円（10月の使い残し 4,932円を上乗せ後、2026-11-01 確定）。イベント枠は使った分だけを別に計上する",
+ "monthly_budget_ex_tax": 1396681,
+ "normal_budget_ex_tax": 1396681,
+ "normal_budget_note": "12月の通常運用（FULLMARKS のみ、税抜）。予算計画の12月 1,396,681円（2026-12-02 再生成。11月の超過分は3月から出す）。イベント枠は使った分だけを別に計上する",
  "event_reserve": 0,
- "event_reserve_note": "11月はダブルポイント（〜11/3）とブラックフライデー予備費10万（イベント枠・別計上）",
+ "event_reserve_note": "12月は年末年始企画の予備費10万（イベント枠・別計上、日程と内容は未定）",
  "min_roas": 10,
- "event_campaign_ids": [
-  "52613872650335",
-  "52618732335535",
-  "52621232399735"
- ],
+ "event_campaign_ids": [],
  "events": [
   {
    "key": "sw2026",

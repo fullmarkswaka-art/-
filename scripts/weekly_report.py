@@ -712,6 +712,9 @@ def cap_signal(mtd) -> tuple | None:
     """Meta の利用上限（毎月1日に使用額をリセットする運用）に月末前に届くか。"""
     if not mtd or not mtd.get("cap"):
         return None
+    # 利用額は「いま」の値しか取れない。対象の月が終わったあとに作り直すと翌月の値が混ざるので出さない
+    if (mtd["until"].year, mtd["until"].month) != (date.today().year, date.today().month):
+        return None
     cap, spent = mtd["cap"], mtd["cap_spent"]
     rate = mtd["meta"]["spend"] / mtd["elapsed"] if mtd["elapsed"] else 0
     left_days = mtd["days"] - mtd["elapsed"]
