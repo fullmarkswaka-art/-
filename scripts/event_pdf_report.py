@@ -110,9 +110,9 @@ def meta_event(mc, ev, since, until):
     for cid in cids:
         for r in mc.get_all(f"{cid}/insights", level="adset", time_range=tr, fields=f, limit=50, action_attribution_windows=win):
             adsets.append({
-                "name": "全員向け（Advantage+）" if "全員" in r["adset_name"] else "訪問者・購入者30日",
-                "spend": float(r["spend"]), "imp": int(r["impressions"]), "reach": int(r["reach"]),
-                "freq": float(r["frequency"]), "clicks": int(r.get("inline_link_clicks") or 0),
+                "name": ("事前告知（全員向け）" if "_PRE_" in r["adset_name"] else "全員向け（Advantage+）") if "全員" in r["adset_name"] else "訪問者・購入者30日",
+                "spend": float(r.get("spend") or 0), "imp": int(r.get("impressions") or 0), "reach": int(r.get("reach") or 0),
+                "freq": float(r.get("frequency") or 0), "clicks": int(r.get("inline_link_clicks") or 0),
                 "ctr": float(r.get("ctr") or 0), "cpm": float(r.get("cpm") or 0),
                 "lpv": act(r, "landing_page_view"), "atc": act(r, "add_to_cart"),
                 "pur": act(r, "purchase"), "pur_click": act(r, "purchase", key="7d_click"),
@@ -122,8 +122,8 @@ def meta_event(mc, ev, since, until):
         for r in mc.get_all(f"{cid}/insights", level="adset", time_range=tr, time_increment=1, limit=100,
                             fields="date_start,adset_name,spend,impressions,inline_link_clicks,actions,action_values",
                             action_attribution_windows=win):
-            daily.append({"date": r["date_start"], "broad": "全員" in r["adset_name"], "spend": float(r["spend"]),
-                          "imp": int(r["impressions"]), "clicks": int(r.get("inline_link_clicks") or 0),
+            daily.append({"date": r["date_start"], "broad": "全員" in r["adset_name"], "spend": float(r.get("spend") or 0),
+                          "imp": int(r.get("impressions") or 0), "clicks": int(r.get("inline_link_clicks") or 0),
                           "pur": act(r, "purchase"), "pur_view": act(r, "purchase", key="1d_view"),
                           "rev": act(r, "purchase", True)})
     acct = mc.config.ad_account_id
