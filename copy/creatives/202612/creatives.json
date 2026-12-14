@@ -1,0 +1,76 @@
+{
+  "_comment": "2026年12月 画像差し替え＋文言見直しの案（ユーザー提供 2026.12.zip、5ブランド×1:1・4:5・9:16）。未配信・承認待ち。リンク先・配信先・予算は11月と同じ。ads_manager/new_arrival.py の launch → 審査通過後 finalize。",
+  "tag": "202612",
+  "ads": [
+    {
+      "brand": "NORRØNA",
+      "file": "norrona",
+      "headline": "NORRØNA｜Fall / Winter 2026",
+      "message": "雪山を自分の足で登って、滑る。1929年創業、ノルウェーの NORRØNA が、そのための道具としてつくるウェア。tamok・lofoten・lyngen の冬のコレクション。",
+      "link": "https://www.fullmarksstore.jp/category/NORRONA_NEW/",
+      "adsets": [
+        "52608801243135"
+      ],
+      "pause": [
+        "52622592938335"
+      ]
+    },
+    {
+      "brand": "HOUDINI",
+      "file": "houdini",
+      "headline": "HOUDINI｜Fall / Winter 2026",
+      "message": "「最高の着心地」を掲げるスウェーデンの HOUDINI。雪の日に重ねて着る、中間着と保温着の冬のコレクション。",
+      "link": "https://www.fullmarksstore.jp/category/HOUDINI_NEW/",
+      "adsets": [
+        "52597386278935"
+      ],
+      "pause": [
+        "52622592976735"
+      ]
+    },
+    {
+      "brand": "POC",
+      "file": "poc",
+      "headline": "POC｜2026 Winter Collection",
+      "message": "ヘルメットとゴーグルを、ひとつの装備として。スウェーデンの POC が、雪の上の安全のためにデザインしたコレクション。",
+      "link": "https://www.fullmarksstore.jp/category/POC_SNOW/",
+      "adsets": [
+        "52608801198135",
+        "52597386782735"
+      ],
+      "pause": [
+        "52622593020535",
+        "52622593028535"
+      ]
+    },
+    {
+      "brand": "ACLIMA",
+      "file": "aclima",
+      "headline": "ACLIMA｜Fall / Winter 2026",
+      "message": "滑ったあとの山小屋でも、そのまま心地よく。肌に直接着るメリノウール、ノルウェーの ACLIMA の冬のコレクション。",
+      "link": "https://www.fullmarksstore.jp/category/ACLIMA_NEW/",
+      "adsets": [
+        "52598747483935"
+      ],
+      "pause": [
+        "52622593046335"
+      ]
+    },
+    {
+      "brand": "HESTRA",
+      "file": "hestra",
+      "headline": "HESTRA｜2026 Winter Collection",
+      "message": "1936年から手袋だけをつくり続けるスウェーデンの HESTRA。5本指もミトンも、雪の日の手に合う一双を。",
+      "link": "https://www.fullmarksstore.jp/category/HESTRA/",
+      "adsets": [
+        "52613857870135"
+      ],
+      "pause": [
+        "52622593140535"
+      ]
+    }
+  ],
+  "template_adset": "52608801243135",
+  "budgets": [],
+  "purchasers_180": "52613857746935"
+}
