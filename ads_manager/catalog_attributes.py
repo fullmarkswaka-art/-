@@ -156,7 +156,9 @@ def check_product_pages(ids: list[str], workers: int = 8) -> set[str]:
         return pid, 0
 
     with ThreadPoolExecutor(max_workers=workers) as ex:
-        return {pid for pid, code in ex.map(status, ids) if code != 200}
+        # 404/410（ページが無い）だけを死リンクとする。時間切れ(0)や一時的な 5xx は
+        # サイトが遅い日に大量に出るため、販売不可とはみなさない（2026-12-21）。
+        return {pid for pid, code in ex.map(status, ids) if code in (404, 410)}
 
 
 def is_sale_id(pid: str) -> bool:
