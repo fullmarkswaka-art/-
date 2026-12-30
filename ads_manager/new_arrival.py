@@ -84,7 +84,8 @@ def launch(client: MetaAdsClient, conf_path: str, apply: bool = False) -> dict:
             for i, sid in enumerate(adsets):
                 name = f"{a['file']}-newarrival-{tag}" + (f"_{i + 1}" if len(adsets) > 1 else "")
                 ad = client.post(f"{acct}/ads", name=name, adset_id=sid,
-                                 creative=json.dumps({"creative_id": cr}), status="ACTIVE")
+                                 creative=json.dumps({"creative_id": cr}),
+                                 status=conf.get("initial_status", "ACTIVE"))
                 entry["ad_ids"].append(ad["id"])
             entry["creative_id"] = cr
             a["new_ad_ids"] = entry["ad_ids"]
@@ -107,6 +108,13 @@ def finalize(client: MetaAdsClient, conf_path: str, apply: bool = False) -> dict
     for a in conf["ads"]:
         for ad in a.get("new_ad_ids", []):
             status[ad] = client.get(ad, fields="effective_status")["effective_status"]
+    if apply and conf.get("initial_status") == "PAUSED" and not conf.get("activated"):
+        # 予約切り替え: 停止状態で作っておいた新広告を、切り替え日に配信開始する（2027-01）
+        for ad in status:
+            client.set_status(ad, "ACTIVE")
+            status[ad] = client.get(ad, fields="effective_status")["effective_status"]
+        conf["activated"] = True
+        Path(conf_path).write_text(json.dumps(conf, ensure_ascii=False, indent=2), encoding="utf-8")
     ready = bool(status) and all(s == "ACTIVE" for s in status.values())
     plan = {"apply": apply, "new_ads": status, "ready": ready,
             "pause": [x for a in conf["ads"] for x in a.get("pause", [])], "budgets": conf.get("budgets", [])}

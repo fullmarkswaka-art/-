@@ -1,0 +1,58 @@
+{
+  "_comment": "2027年1月 写真差し替え（ユーザー提供 2027.1.zip、NORRØNA・HOUDINI・ACLIMA の3ブランド）。2026-12-30 ユーザー承認「この案で作成」。1/1 に切り替え（initial_status=PAUSED で前もって作成 → 1/1 00:05 に finalize で開始し、審査通過を確認して12月版を停止）。POC・HESTRA は新しい写真が届くまで12月版を継続。配信先・予算は不変。",
+  "tag": "202701",
+  "initial_status": "PAUSED",
+  "ads": [
+    {
+      "brand": "NORRØNA",
+      "file": "norrona",
+      "headline": "NORRØNA｜Fall / Winter 2026",
+      "message": "雪山を自分の足で登って、滑る。1929年創業、ノルウェーの NORRØNA。登りの休憩や寒い朝に頼れる、保温着をそろえました。",
+      "link": "https://www.fullmarksstore.jp/category/NORRONA/?keyword=insulated",
+      "adsets": [
+        "52608801243135"
+      ],
+      "pause": [
+        "52626222694935"
+      ],
+      "new_ad_ids": [
+        "52629590983935"
+      ]
+    },
+    {
+      "brand": "HOUDINI",
+      "file": "houdini",
+      "headline": "HOUDINI｜Fall / Winter 2026",
+      "message": "「最高の着心地」を掲げるスウェーデンの HOUDINI。この冬のおすすめは、深い雪の日のためのシェル、Fall in シリーズです。",
+      "link": "https://www.fullmarksstore.jp/category/HOUDINI/?keyword=fall%20in",
+      "adsets": [
+        "52597386278935"
+      ],
+      "pause": [
+        "52626222698935"
+      ],
+      "new_ad_ids": [
+        "52629591033535"
+      ]
+    },
+    {
+      "brand": "ACLIMA",
+      "file": "aclima",
+      "headline": "ACLIMA｜Fall / Winter 2026",
+      "message": "滑ったあとの山小屋でも、そのまま心地よく。ノルウェーの ACLIMA のおすすめは、網目のメリノウールで蒸れにくい WOOLNET です。",
+      "link": "https://www.fullmarksstore.jp/category/ACLIMA/?keyword=woolnet",
+      "adsets": [
+        "52598747483935"
+      ],
+      "pause": [
+        "52626222729735"
+      ],
+      "new_ad_ids": [
+        "52629591204535"
+      ]
+    }
+  ],
+  "template_adset": "52608801243135",
+  "budgets": [],
+  "purchasers_180": "52613857746935"
+}

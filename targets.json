@@ -6,7 +6,9 @@
  "event_reserve": 0,
  "event_reserve_note": "12月は年末年始企画の予備費10万（イベント枠・別計上、日程と内容は未定）",
  "min_roas": 10,
- "event_campaign_ids": [],
+ "event_campaign_ids": [
+  "52629591389935"
+ ],
  "events": [
   {
    "key": "sw2026",
@@ -209,6 +211,22 @@
    "price_note": "セール品はいつもの割引からさらに10%OFFのため、1件あたりの金額はふだんのセール品より下がる",
    "lag_note": "12/4 時点（終了4日後）で Meta の数字は確定済み。Google は数日遅れて計上される分がまだ少し増える",
    "google_note": "表示期間は 11/23〜11/30（事前の一言は 11/21〜22）。"
+  },
+  {
+   "key": "newyear2027",
+   "label": "新年のあいさつ",
+   "start": "2027-01-01",
+   "end": "2027-01-07",
+   "reserve_ex_tax": 21000,
+   "reserve_note": "期中追加（2026-12-30 承認）。3,000円/日×7日。使った分だけをイベント枠として計上し、年間計画では3月の通常運用から差し引く",
+   "meta_campaign_ids": [
+    "52629591389935"
+   ],
+   "google_asset_ids": [],
+   "utm_campaign": "newyear2027",
+   "image": "copy/creatives/newyear2027/newyear2027_1080x1080.jpg",
+   "offer": "新年のあいさつ（企画・割引なし）",
+   "ads_start": "2027-01-01"
   }
  ],
  "_events_note": "イベント広告は通常運用と別枠。events[] で企画ごとに予算・Metaキャンペーン・Googleアセットを管理し、scripts/event_report.py と週次レポートの「イベント枠」で集計する。event_campaign_ids は月間ペースの除外用（events の meta_campaign_ids と同じ）"

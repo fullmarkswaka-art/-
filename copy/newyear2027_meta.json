@@ -1,0 +1,23 @@
+{
+ "_comment": "新年のあいさつ広告（2026-12-30 ユーザー承認「この案で作成」。初売りなどの企画はなし）。1/1 00:00〜1/7 23:50、CBO 3,000円/日、全員向け、イベント枠で別計上（3月の通常運用から差し引く）。",
+ "name": "NEWYEAR2027",
+ "headline": "FULLMARKS STORE｜HAPPY NEW YEAR 2027",
+ "message": "あけましておめでとうございます。2027年も、雪山や自然のなかで過ごす時間を FULLMARKS がお手伝いします。本年もよろしくお願いいたします。",
+ "link": "https://www.fullmarksstore.jp/?utm_source=meta&utm_medium=paid_social&utm_campaign=newyear2027",
+ "daily_budget": 3000,
+ "start_date": "2027-01-01",
+ "end_date": "2027-01-07",
+ "end_hm": "23:50",
+ "images": {
+  "1x1": "copy/creatives/newyear2027/newyear2027_1080x1080.jpg",
+  "4x5": "copy/creatives/newyear2027/newyear2027_1080x1350.jpg",
+  "9x16": "copy/creatives/newyear2027/newyear2027_1080x1920.jpg"
+ },
+ "template_adset": "52613872652335",
+ "applied": {
+  "campaign_id": "52629591389935",
+  "adset_id": "52629591418935",
+  "creative_id": "30670440255890972",
+  "ad_id": "52629591454135"
+ }
+}
