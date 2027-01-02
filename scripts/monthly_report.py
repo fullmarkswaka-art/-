@@ -355,6 +355,7 @@ def main():
                                wr.sec_frame(wr.by_frame(cur["g_camps"], cm), wr.by_frame(prev["g_camps"], pm), vs=label)]))
     story.append(KeepTogether([Paragraph("Googleショッピングで売れた商品", S["h2"]), sec_products(cur["g_products"])]))
     story.append(Paragraph("イベント広告（通常と別予算・使った分だけ計上）", S["h2"]))
+    ce = [c for c in ce if c.get("spend")]  # その月に費用が無い企画（終了済みなど）は載せない
     if ce:
         data = [["キャンペーン", "広告費", "購入", "売上", "1円あたり"]] + [
             [disp(c["name"]), yen(c["spend"]), f"{c['cv']:.0f}", yen(c["rev"]), f"{roas(c):.1f}円"] for c in ce]
