@@ -42,7 +42,9 @@ EVENTS = [("2026-09", "SW企画 実績（予備費 税込10万のうち使用分
           ("2026-11", "秋のダブルポイント 11/1〜3分（実績、4月から差し引く）", 15_266, True),
           ("2026-11", "ブラックフライデー（他社と同日程・約4日間。11月の通常運用から10万を移す）", 100_000, False),
           ("2026-11", "ブラックフライデー 予備費を超えた分（実績 102,993円＝専用 97,102＋事前告知 5,891）", 2_993, True),
-          ("2026-12", "年末年始企画", 100_000, False),
+          ("2026-12", "年末年始企画 予備費（計画）", 100_000, False),
+          ("2026-12", "年末年始企画 予備費の未使用分（12月は企画なし。3月へ戻す）", -100_000, True),
+          ("2027-01", "新年のあいさつ広告 1/1〜7（見込み。確定後に実績へ）", 21_000, True),
           ("2027-02", "冬セール", 250_000, False), ("2027-03", "イベント告知予備", 50_000, False)]
 MONTHS_OCT = ["2026-10", "2026-11", "2026-12", "2027-01", "2027-02", "2027-03", "2027-04"]
 # 2026-09-28 ユーザー承認の方針: 10月は冬物の立ち上がり前なので約80万に抑え、差分（約25万）を11月+15万・12月+10万の
@@ -64,6 +66,9 @@ OCT_ACTUAL = 796_829  # 2026-11-01 確定（Google 375,334 + Meta 421,495、ダ�
 # 2026-11-29 ユーザー決定（A案）: 超過分は3月の通常運用から出す（2月の予備費25万・12〜1月は変えない）。
 # → 4月を APR_FLOOR に固定し、3月を残額調整にする（期中に追加したイベント分も3月から差し引く）。
 NOV_ACTUAL = 1_287_524
+# 12月の確定実績（通常運用）。2027-01-02 確定（Google 576,426 + Meta 590,949、イベント枠 0）。
+# 2027-01-02 ユーザー指示「1月と2月に回して」: 計画との差額（使い残し）を1月・2月の通常運用へ半分ずつ上乗せする。
+DEC_ACTUAL = 1_167_375
 APR_FLOOR = 600_000
 BRANDS = [  # (名称, 9月比率, 10月〜比率, 備考)
     ("HOUDINI", 0.27, 0.26, "広告売上の半分以上（9月 ROAS 11.8）。FULLMARKS で継続"),
@@ -187,8 +192,16 @@ def build(out: str) -> None:
     ws.cell(row=wr_end + 5, column=1, value="11月 通常運用の確定実績（月末に入力。空欄なら計画どおり）／4月の下限は月別予算シート").font = black
     cell = ws.cell(row=wr_end + 5, column=2, value=NOV_ACTUAL); cell.font = blue; cell.number_format = YEN; cell.fill = yellow
     K_NOV = f"前提!$B${wr_end+5}"
+    ws.cell(row=wr_end + 6, column=1, value="12月 通常運用の確定実績（月末に入力。空欄なら計画どおり）").font = black
+    cell = ws.cell(row=wr_end + 6, column=2, value=DEC_ACTUAL); cell.font = blue; cell.number_format = YEN; cell.fill = yellow
+    K_DEC = f"前提!$B${wr_end+6}"
+    _wn, _wd = f"前提!$B${w_rows['2026-11']}", f"前提!$B${w_rows['2026-12']}"
+    DEC_PLAN = f"({K_ALLOC}*{_wd}+{K_OCT_LEFT}*{_wd}/({_wn}+{_wd}){SHIFT.get('2026-12', 0):+d})"
+    ws.cell(row=wr_end + 7, column=1, value="12月の使い残し（1月・2月に半分ずつ上乗せ。2027-01-02 ユーザー指示）").font = black
+    cell = ws.cell(row=wr_end + 7, column=2, value=f"=IF(ISBLANK({K_DEC}),0,{DEC_PLAN}-{K_DEC})"); cell.number_format = YEN
+    K_DEC_LEFT = f"前提!$B${wr_end+7}"
     # ブランド比率
-    b0 = wr_end + 7
+    b0 = wr_end + 9
     ws.cell(row=b0 - 1, column=1, value="FULLMARKS 内のブランド配分比率").font = bold
     for c_, h in enumerate(["ブランド/枠", "9月 比率", "10月〜 比率", "備考"], 1):
         cell = ws.cell(row=b0, column=c_, value=h); cell.font = wb_; cell.fill = hdr; cell.alignment = center
@@ -240,7 +253,7 @@ def build(out: str) -> None:
     month_rows["2026-09"] = row; row += 1
     for m in MONTHS_OCT:
         ws2.cell(row=row, column=1, value=m)
-        ws2.cell(row=row, column=2, value=("実績" if (m == "2026-10" and OCT_ACTUAL is not None) or (m == "2026-11" and NOV_ACTUAL is not None) else "計画"))
+        ws2.cell(row=row, column=2, value=("実績" if (m == "2026-10" and OCT_ACTUAL is not None) or (m == "2026-11" and NOV_ACTUAL is not None) or (m == "2026-12" and DEC_ACTUAL is not None) else "計画"))
         wn, wd = f"前提!$B${w_rows['2026-11']}", f"前提!$B${w_rows['2026-12']}"
         if m == "2026-10":
             h_val = f"=IF(ISBLANK({K_OCT}),{K_ALLOC}*前提!$B${w_rows[m]},{K_OCT})"
@@ -259,6 +272,10 @@ def build(out: str) -> None:
             h_val += f"{SHIFT[m]:+d}"
         if m == "2026-11":
             h_val = f"=IF(ISBLANK({K_NOV}),{h_val[1:]},{K_NOV})"
+        if m == "2026-12":
+            h_val = f"=IF(ISBLANK({K_DEC}),{h_val[1:]},{K_DEC})"
+        if m in ("2027-01", "2027-02"):
+            h_val += f"+{K_DEC_LEFT}/2"
         ws2.cell(row=row, column=8, value=h_val)
         for c_ in (4, 5, 6): ws2.cell(row=row, column=c_, value=f"=ROUND(H{row}*{K_STORE},0)")
         ws2.cell(row=row, column=3, value=f"=H{row}-D{row}-E{row}-F{row}")
@@ -269,8 +286,8 @@ def build(out: str) -> None:
         ws2.cell(row=row, column=11, value=f"=K{row-1}+J{row}")
         ws2.cell(row=row, column=12, value=f"={K_ANNUAL}-K{row}")
         note = {"2026-10": "冬物の立ち上がり前。約80万に抑え、使い残しも11〜12月の通常品の冬物へ回す（10/14 ユーザー指示）",
-                "2026-11": "確定実績。計画 約114.2万を約14.6万超えた（冬物の売れる時期は抑えない方針、11/10）。ブラックフライデーは専用＋事前告知で 102,988円", "2026-12": "10月の使い残しを上乗せ。3〜4月から+10万（11/11）。年末年始企画 予備10万", "2027-02": "冬セール 予備25万",
-                "2027-01": "3〜4月から+10万（11/11 ユーザー指示）", "2027-03": "調整月（残額を割当）。11月の超過分と期中のイベント分をここから出す（11/29 ユーザー決定）。イベント告知予備5万", "2027-04": "60万を下限として固定（11/20 ユーザー指示）"}.get(m, "")
+                "2026-11": "確定実績。計画 約114.2万を約14.6万超えた（冬物の売れる時期は抑えない方針、11/10）。ブラックフライデーは専用＋事前告知で 102,988円", "2026-12": "確定実績。計画 約139.7万に対し約22.9万の使い残し（1月・2月へ半分ずつ、1/2 ユーザー指示）。年末年始企画は行わず予備10万は未使用", "2027-02": "12月の使い残しの半分を上乗せ。冬セール 予備25万",
+                "2027-01": "3〜4月から+10万（11/11）。12月の使い残しの半分を上乗せ。新年のあいさつ広告（イベント枠・見込み 2.1万）", "2027-03": "調整月（残額を割当）。11月の超過分と期中のイベント分をここから出す（11/29 ユーザー決定）。12月の予備費の未使用分が戻る。イベント告知予備5万", "2027-04": "60万を下限として固定（11/20 ユーザー指示）"}.get(m, "")
         ws2.cell(row=row, column=13, value=note).font = small
         month_rows[m] = row; row += 1
     tr = row
